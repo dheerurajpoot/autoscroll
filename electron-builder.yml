@@ -1,0 +1,42 @@
+appId: com.autoscrollpro.app
+productName: AutoScroll Pro
+directories:
+  buildResources: assets
+  output: dist
+
+win:
+  target:
+    - nsis
+    - portable
+  certificateFile: null
+  certificatePassword: null
+  signingHashAlgorithms:
+    - sha256
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AutoScroll Pro
+
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
+
+files:
+  - from: .next
+    to: app/.next
+  - from: public
+    to: public
+  - from: package.json
+    to: .
+  - from: node_modules
+    to: node_modules
+    filter:
+      - '**/*'
+
+publish:
+  provider: github
+
+extraMetadata:
+  name: autoscroll-pro
